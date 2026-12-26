@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b5d40"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
+<title>Cedi Flow</title><style>
+:root{--bg:#f1f6f3;--card:#fff;--ink:#10291f;--mute:#5d7369;--g:#0b7a4b;--line:#d8e6de}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1a15;--card:#15271f;--ink:#e9f5ef;--mute:#98b3a7;--g:#3ccb8c;--line:#274236;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+header{background:#0b5d40;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 46px}header h1{margin:0;font-size:1.3rem}
+main{max-width:560px;margin:-32px auto 0;padding:0 14px calc(96px + env(safe-area-inset-bottom))}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}h2{font-size:1rem;margin:0 0 8px}
+.big{font-size:2rem;font-weight:800;color:var(--g)}small{color:var(--mute)}
+label{display:block;margin:10px 0;font-size:.9rem}input,select{display:block;width:100%;margin-top:4px;padding:12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+button,.file{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px;background:#f2b707;color:#222;width:100%;margin-top:8px;display:block;text-align:center}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0 12px}.bar i{display:block;height:100%;background:var(--g)}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center}.row button{width:auto;margin:0;padding:4px 10px;background:var(--line);color:var(--ink)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:none;color:var(--mute);margin:0;font-size:.8rem}nav button.on{color:var(--g)}[hidden]{display:none}
+</style></head><body>
+<header><h1>💰 Cedi Flow</h1><div id="month"></div></header>
+<main>
+<div id="home"><section><small>Left to spend this month</small><div class="big" id="left"></div><div id="status"></div></section>
+<section><h2>📊 Budget by category</h2><div id="cats"></div></section></div>
+<div id="spend" hidden><section><h2>➕ Record spending</h2><form id="form"><label>Amount (GH₵)<input id="amt" type="number" step="0.01" min="0.01" inputmode="decimal" required></label><label>Category<select id="cat"></select></label><label>Note<input id="note"></label><button>Save expense</button></form></section>
+<section><h2>🧾 This month</h2><div id="tx"></div></section></div>
+<div id="goal" hidden><section><h2>🎯 Savings goal</h2><div class="big" id="proj"></div><div id="projnote"></div><div class="bar"><i id="pbar"></i></div>
+<label>Already saved (GH₵)<input type="number" data-k="saved"></label><label>Target (GH₵)<input type="number" data-k="target"></label><label>Months<input type="number" data-k="months"></label></section></div>
+<div id="plan" hidden><section><h2>✏️ Monthly plan</h2><label>💵 Income<input type="number" data-k="income"></label><label>🐷 Savings<input type="number" data-k="save"></label><div id="budgets"></div></section>
+<section><h2>🔐 Backup</h2><small>Your data stays on this phone. Export a backup now and then.</small><button id="export">⬇️ Export backup</button><label class="file">⬆️ Restore backup<input type="file" id="import" accept=".json" hidden></label></section></div>
+</main>
+<nav><button data-t="home" class="on">🏠<br>Home</button><button data-t="spend">🧾<br>Spend</button><button data-t="goal">🎯<br>Goal</button><button data-t="plan">✏️<br>Plan</button></nav>
+<script src="app.js"></script></body></html>
